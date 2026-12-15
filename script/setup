@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Set up the development environment. Safe to re-run.
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+if ! command -v uv >/dev/null 2>&1; then
+    echo "error: uv is not installed or not on your PATH." >&2
+    echo "See https://docs.astral.sh/uv/getting-started/installation/" >&2
+    exit 1
+fi
+
+if ! command -v cc >/dev/null 2>&1 && ! command -v gcc >/dev/null 2>&1; then
+    echo "warning: no C compiler found; some Home Assistant dependencies are built from source." >&2
+    echo "If the install fails, install one first (Debian/Ubuntu: build-essential, macOS: xcode-select --install)." >&2
+fi
+
+# Creates .venv with the exact versions in uv.lock. Uses a uv-managed Python because system
+# installs often lack the headers needed to build dependencies from source.
+uv sync --locked --managed-python
+
+echo
+echo "Setup complete. Run the tests with: uv run pytest"
