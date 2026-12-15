@@ -15,7 +15,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest==9.*",
-    "pytest-homeassistant==2026.12.2",
+    "pytest-homeassistant>=2026.12.2",
 ]
 
 [tool.uv]
