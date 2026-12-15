@@ -16,17 +16,17 @@ versions.
 
 Each circuit is added as its own device, with `L1`/`L2`/`L3` in the device name and in the entity ids of its sensors.
 
-| Sensor                    | Entity ID                                          | Unit |
-|---------------------------|----------------------------------------------------|:----:|
-| Phase Voltage             | `sensor.wibeee_<mac>_l1_phase_voltage`             |  V   |
-| Current                   | `sensor.wibeee_<mac>_l1_current`                   |  A   |
-| Frequency                 | `sensor.wibeee_<mac>_l1_frequency`                 |  Hz  |
-| Active Power              | `sensor.wibeee_<mac>_l1_active_power`              |  W   |
-| Reactive Power            | `sensor.wibeee_<mac>_l1_reactive_power`            | var  |
-| Apparent Power            | `sensor.wibeee_<mac>_l1_apparent_power`            |  VA  |
-| Power Factor              | `sensor.wibeee_<mac>_l1_power_factor`              |  -   |
-| Active Energy             | `sensor.wibeee_<mac>_l1_active_energy`             |  Wh  |
-| Inductive Reactive Energy | `sensor.wibeee_<mac>_l1_inductive_reactive_energy` | varh |
+| Sensor                                             | Unit | Description               |
+|----------------------------------------------------|:----:|---------------------------|
+| `sensor.wibeee_<mac>_l1_active_energy`             |  Wh  | Active Energy             |
+| `sensor.wibeee_<mac>_l1_active_power`              |  W   | Active Power              |
+| `sensor.wibeee_<mac>_l1_apparent_power`            |  VA  | Apparent Power            |
+| `sensor.wibeee_<mac>_l1_frequency`                 |  Hz  | Frequency                 |
+| `sensor.wibeee_<mac>_l1_inductive_reactive_energy` | varh | Inductive Reactive Energy |
+| `sensor.wibeee_<mac>_l1_reactive_power`            | var  | Reactive Power            |
+| `sensor.wibeee_<mac>_l1_current`                   |  A   | Current                   |
+| `sensor.wibeee_<mac>_l1_power_factor`              |  -   | Power Factor              |
+| `sensor.wibeee_<mac>_l1_phase_voltage`             |  V   | Phase Voltage             |
 
 In these entity ids `wibeee` is the id configured in the device (`WIBEEE` by default) and `<mac>` is the last 6 characters
 of its MAC address, for example `sensor.wibeee_aabbcc_l1_active_power`. Sensors that were added by an older version of
@@ -37,40 +37,23 @@ have no `l1`/`l2`/`l3` in the entity id, for example `sensor.wibeee_aabbcc_activ
 
 The main Wibeee device also provides these diagnostic sensors, if the device reports them:
 
-| Sensor          | Entity ID                             |
-|-----------------|---------------------------------------|
-| MAC Address     | `sensor.wibeee_<mac>_mac_address`     |
-| IP Address      | `sensor.wibeee_<mac>_ip_address`      |
-| Firmware        | `sensor.wibeee_<mac>_firmware`        |
-| Phases Sequence | `sensor.wibeee_<mac>_phases_sequence` |
+| Sensor                                | Description     |
+|---------------------------------------|-----------------|
+| `sensor.wibeee_<mac>_mac_address`     | MAC Address     |
+| `sensor.wibeee_<mac>_ip_address`      | IP Address      |
+| `sensor.wibeee_<mac>_firmware`        | Firmware        |
+| `sensor.wibeee_<mac>_phases_sequence` | Phases Sequence |
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
-Install from the Home Assistant Marketplace (preferred) or follow the manual instructions below.
-
-### Installation using the Marketplace
-
-The Marketplace is built into Home Assistant 2026.11 and later.
+Install from the Home Assistant Marketplace, which is built into Home Assistant 2026.11 and later.
 
 1. [Open this integration in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=luuuis&repository=hass_wibeee&category=integration), or go to **Settings** > **Marketplace** and search for
    `Wibeee (and Mirubee) energy monitor`.
 2. Select **Install**.
 3. Restart Home Assistant if prompted to do so.
 
-<details>
-  <summary>Manual installation instructions</summary>
-
-### **Manual installation**
-
-1. Download `hass_wibeee.zip` from the latest release in https://github.com/luuuis/hass_wibeee/releases/latest
-2. Unzip into `<hass_folder>/config/custom_components`
-    ```shell
-    $ unzip hass_wibeee.zip -d <hass_folder>/custom_components/wibeee
-    ```
-3. Restart Home Assistant
-
-</details>
 <!-- ha-marketplace:exclude-end -->
 
 # Configuration
