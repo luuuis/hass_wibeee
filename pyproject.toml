@@ -15,8 +15,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest==9.*",
-    "aioresponses==0.7.*",
-    "pytest-homeassistant-custom-component==0.13.316",
+    "pytest-homeassistant==2026.12.2",
 ]
 
 [tool.uv]
@@ -24,5 +23,7 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
+# Let Home Assistant install its httpx alias before respx is imported.
+addopts = "-p no:respx"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
