@@ -2,7 +2,7 @@ from unittest.mock import patch, MagicMock
 
 import homeassistant.helpers.entity_registry as er
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.wibeee.api import WibeeeAPI
 from custom_components.wibeee.sensor import DeviceInfo
