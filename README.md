@@ -122,6 +122,18 @@ In the integration's configuration under `Cloud service to upload data to` selec
 
 
 <!-- ha-marketplace:exclude-start -->
+# Development
+
+This project uses [uv](https://docs.astral.sh/uv/). Once uv is installed, set up the development environment and run the
+tests with:
+
+```bash
+script/setup
+uv run pytest
+```
+
+Some Home Assistant dependencies may be built from source, which requires a C compiler.
+
 # Contributors
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
