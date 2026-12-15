@@ -955,7 +955,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "pytest", specifier = "==9.*" },
+    { name = "pytest", specifier = ">=9" },
     { name = "pytest-homeassistant", specifier = ">=2026.12.2" },
 ]
 
