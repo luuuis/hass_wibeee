@@ -1,7 +1,7 @@
 services:
   home-assistant:
     container_name: homeassistant_wibeee
-    image: ghcr.io/home-assistant/home-assistant:2026.3.0
+    image: ghcr.io/home-assistant/home-assistant:2026.12.2
     environment:
       - TZ=UTC
     ports:
