@@ -1,4 +1,4 @@
-[![hacs_badge](https://img.shields.io/badge/HACS-Default-yellow.svg?style=for-the-badge)](https://github.com/custom-components/hacs) [![GitHub release (latest by date)](https://img.shields.io/github/v/release/luuuis/hass_wibeee?label=Latest%20release&style=for-the-badge)](https://github.com/luuuis/hass_wibeee/releases) [![GitHub all releases](https://img.shields.io/github/downloads/luuuis/hass_wibeee/total?style=for-the-badge)](https://github.com/luuuis/hass_wibeee/releases)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Marketplace-Install-18BCF2.svg?style=for-the-badge&logo=homeassistant&logoColor=white)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=luuuis&repository=hass_wibeee&category=integration) [![GitHub release (latest by date)](https://img.shields.io/github/v/release/luuuis/hass_wibeee?label=Latest%20release&style=for-the-badge)](https://github.com/luuuis/hass_wibeee/releases) [![GitHub all releases](https://img.shields.io/github/downloads/luuuis/hass_wibeee/total?style=for-the-badge)](https://github.com/luuuis/hass_wibeee/releases)
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 [![All Contributors](https://img.shields.io/github/all-contributors/luuuis/hass_wibeee?color=ee8449&style=for-the-badge)](#contributors)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
@@ -14,50 +14,46 @@ versions.
 
 ### Sensors
 
-Provides the following sensors, one for each circuit using `l1`/`l2`/`l3` in the name and entity id. For three-phase
-devices there is an additional device and set of sensors containing the total readings across all phases.
+Each circuit is added as its own device, with `L1`/`L2`/`L3` in the device name and in the entity ids of its sensors.
 
-| Sensor                                            | Unit | Description                |
-|---------------------------------------------------|:----:|----------------------------|
-| `wibeee_<mac_addr>_l1_active_energy`              |  Wh  | Active Energy              |
-| `wibeee_<mac_addr>_l1_active_energy_produced`     |  Wh  | Active Energy Produced     |
-| `wibeee_<mac_addr>_l1_active_energy_consumed`     |  Wh  | Active Energy Consumed     |
-| `wibeee_<mac_addr>_l1_active_power`               |  W   | Active Power               |
-| `wibeee_<mac_addr>_l1_apparent_power`             |  VA  | Apparent Power             |
-| `wibeee_<mac_addr>_l1_capacitive_reactive_energy` | varh | Capacitive Reactive Energy |
-| `wibeee_<mac_addr>_l1_capacitive_reactive_power`  | var  | Capacitive Reactive Power  |
-| `wibeee_<mac_addr>_l1_frequency`                  |  Hz  | Frequency                  |
-| `wibeee_<mac_addr>_l1_inductive_reactive_energy`  | varh | Inductive Reactive Energy  |
-| `wibeee_<mac_addr>_l1_inductive_reactive_power`   | var  | Inductive Reactive Power   |
-| `wibeee_<mac_addr>_l1_reactive_power`             | var  | Reactive Power             |
-| `wibeee_<mac_addr>_l1_current`                    |  A   | Current                    |
-| `wibeee_<mac_addr>_l1_power_factor`               |  PF  | Power Factor               |
-| `wibeee_<mac_addr>_l1_phase_voltage`              |  V   | Phase Voltage              |
+| Sensor                                             | Unit | Description               |
+|----------------------------------------------------|:----:|---------------------------|
+| `sensor.wibeee_<mac>_l1_active_energy`             |  Wh  | Active Energy             |
+| `sensor.wibeee_<mac>_l1_active_power`              |  W   | Active Power              |
+| `sensor.wibeee_<mac>_l1_apparent_power`            |  VA  | Apparent Power            |
+| `sensor.wibeee_<mac>_l1_frequency`                 |  Hz  | Frequency                 |
+| `sensor.wibeee_<mac>_l1_inductive_reactive_energy` | varh | Inductive Reactive Energy |
+| `sensor.wibeee_<mac>_l1_reactive_power`            | var  | Reactive Power            |
+| `sensor.wibeee_<mac>_l1_current`                   |  A   | Current                   |
+| `sensor.wibeee_<mac>_l1_power_factor`              |  -   | Power Factor              |
+| `sensor.wibeee_<mac>_l1_phase_voltage`             |  V   | Phase Voltage             |
+
+In these entity ids `wibeee` is the id configured in the device (`WIBEEE` by default) and `<mac>` is the last 6 characters
+of its MAC address, for example `sensor.wibeee_aabbcc_l1_active_power`. Sensors that were added by an older version of
+this integration, or that you have renamed, keep their existing entity ids.
+
+Three-phase devices also have sensors for the total readings across all phases. These belong to the main Wibeee device and
+have no `l1`/`l2`/`l3` in the entity id, for example `sensor.wibeee_aabbcc_active_power`.
+
+The main Wibeee device also provides these diagnostic sensors, if the device reports them:
+
+| Sensor                                | Description     |
+|---------------------------------------|-----------------|
+| `sensor.wibeee_<mac>_mac_address`     | MAC Address     |
+| `sensor.wibeee_<mac>_ip_address`      | IP Address      |
+| `sensor.wibeee_<mac>_firmware`        | Firmware        |
+| `sensor.wibeee_<mac>_phases_sequence` | Phases Sequence |
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
-Use [HACS](https://hacs.xyz) (preferred) or follow the manual instructions below.
+Install from the Home Assistant Marketplace, which is built into Home Assistant 2026.11 and later.
 
-### Installation using HACS
+1. [Open this integration in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=luuuis&repository=hass_wibeee&category=integration), or go to **Settings** > **Marketplace** and search for
+   `Wibeee (and Mirubee) energy monitor`.
+2. Select **Install**.
+3. Restart Home Assistant if prompted to do so.
 
-1. Open `Integrations` inside the HACS configuration.
-2. Click the + button in the bottom right corner, select `Wibeee (and Mirubee) energy monitor` and then `Install this repository in HACS`.
-3. Once installation is complete, restart Home Assistant
-
-<details>
-  <summary>Manual installation instructions</summary>
-
-### **Manual installation**
-
-1. Download `hass_wibeee.zip` from the latest release in https://github.com/luuuis/hass_wibeee/releases/latest
-2. Unzip into `<hass_folder>/config/custom_components`
-    ```shell
-    $ unzip hass_wibeee.zip -d <hass_folder>/custom_components/wibeee
-    ```
-3. Restart Home Assistant
-
-</details>
 <!-- ha-marketplace:exclude-end -->
 
 # Configuration
@@ -77,8 +73,6 @@ Optionally, configure extra template sensors for grid consumption and feed-in to
 with [Home Energy Management](https://www.home-assistant.io/home-energy-management/).
 See [Sensor Examples](https://github.com/luuuis/hass_wibeee/wiki/Sensor-Examples) for suggested sensors that will help
 you get the most out of the integration.
-See [Sensor Examples](https://github.com/luuuis/hass_wibeee/wiki/Sensor-Examples)
-for suggested sensors that will help you get the most out of the integration.
 
 ### 💡 Configuring Local Push
 
