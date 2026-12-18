@@ -932,7 +932,7 @@ wheels = [
 
 [[package]]
 name = "hass-wibeee"
-version = "4.3.6"
+version = "4.3.7"
 source = { virtual = "." }
 dependencies = [
     { name = "homeassistant" },
