@@ -1,3 +1,11 @@
 {
-  "extends": ["github>luuuis/renovate-config"]
+  "extends": ["github>luuuis/renovate-config"],
+  "packageRules": [
+    {
+      "description": "requires-python follows Home Assistant's Python, bumped by hand",
+      "matchManagers": ["pep621"],
+      "matchDepTypes": ["requires-python"],
+      "enabled": false
+    }
+  ]
 }
