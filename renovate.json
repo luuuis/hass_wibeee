@@ -6,6 +6,12 @@
       "matchManagers": ["pep621"],
       "matchDepTypes": ["requires-python"],
       "enabled": false
+    },
+    {
+      "description": "uv only runs the dev tooling: bump it once a month",
+      "matchManagers": ["asdf"],
+      "matchPackageNames": ["uv"],
+      "schedule": ["* 0-8 1 * *"]
     }
   ]
 }
