@@ -1,6 +1,6 @@
 [project]
 name = "hass-wibeee"
-version = "4.3.6"
+version = "4.3.7"
 description = "Wibeee (and Mirubee) energy monitor"
 authors = [{ name = "Luis Miranda", email = "cheery.key9586@fastmail.com" }]
 license = "GPL-3.0-only"
